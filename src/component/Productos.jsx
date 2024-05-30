@@ -1,4 +1,10 @@
-function Productos () {
+
+
+function Productos (p) {
+
+const handleClick = () => {
+  console.log('Diste click..')
+}
 
 return (
 <>
@@ -16,7 +22,9 @@ return (
                 <h3>NIKE PANDA</h3>
                 <p className="price">$56.000 <span>$67000</span></p>
               </div>
-                <button className="add-to-cart">Añadir al carrito</button>
+                <button type="buttom" className="add-to-cart"
+                  onClick={handleClick}
+                >Añadir al carrito</button>
             </div>
             <div className="card-product">
               <div className="container-img">
