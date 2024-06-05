@@ -1,19 +1,95 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import Header from './component/Header';
 import Productos from './component/Productos';
 import { listProducts } from './data/mock';
+import {Soccer} from './data/soccer';
+import {Soon} from './data/soon';
 
 
 function App() {
 
-  const [data, setData] = useState(listProducts)
+  const initialCart = () => {
+    const localStorageCart = localStorage.getItem('cart')
+    return localStorageCart ? JSON.parse(localStorageCart) : []
+  }
 
+  const [data] = useState(listProducts)
+
+  const [cart, setCart] = useState(initialCart)
+  
+  
+  useEffect(() => {
+   localStorage.setItem('cart', JSON.stringify(cart))
+  }, [cart])
+
+  function addToCart (newItem) {
+   
+    const itemExists = cart.findIndex((item) => item.id === newItem.id )
+    if(itemExists >= 0) { // existe en el carrito
+      if(cart[itemExists].quantity >= 10) return
+      const updateCart = [...cart]
+      updateCart[itemExists].quantity++
+      setCart(updateCart)
+    } else {
+     newItem.quantity= 1
+      setCart([...cart, newItem])
+    }
+
+    
+   
+  }
+
+  function removeFromCart (id) {
+    
+    setCart(prevCart => prevCart.filter(zapa => zapa.id !== id))
+  
+  }
+  
+  function decreaseQuantity(id){
+    const updateCart = cart.map (item => {
+      if(item.id === id && item.quantity > 1){
+        return {
+          ...item,
+          quantity: item.quantity -1
+        }
+      }
+      return item
+    })
+    setCart(updateCart)
+  }
+
+  function increaseQuantity(id) {
+    const updateCart = cart.map ( item => {
+      if(item.id === id && item.quantity < 10) {
+        return{
+          ...item,
+          quantity: item.quantity + 1
+        }
+      }
+      return item
+    })
+    setCart(updateCart)
+  }
+
+  function clearCart() {
+    setCart([])
+  }
+
+
+  
   return (
     <>
       <div>
 
-        <Header />
+        <Header
+        
+          cart={cart}
+          removeFromCart={removeFromCart}
+          increaseQuantity={increaseQuantity}
+          decreaseQuantity={decreaseQuantity}
+          clearCart={clearCart}
+        />
 
 
 
@@ -52,15 +128,24 @@ function App() {
           </section>
 
 
-          {data.map(() => (
 
+              <Productos title="titulo principal" cards={listProducts} addToCart={addToCart} />
+              
+              <Productos title="segundo titulo" cards={Soccer} addToCart={addToCart} />
 
-            <Productos />
-
-          )
-
-          )}
-
+              <Productos title="tercer titulo" cards={Soon}a addToCart={addToCart} />
+             
+             
+              {data.map((item) => (
+  <Productos
+    zapa={item.zapa}
+    soccer={item.soccer}
+    soon={item.soon}
+    key={item.id} 
+    setCart={setCart}
+    addToCart={ addToCart}
+   />
+))} 
 
 
           <section className="gallery">
@@ -72,56 +157,6 @@ function App() {
           </section>
 
 
-
-
-          <section className="container specials">
-            <h1 className="heading-1">Proximos Ingresos</h1>
-            <div id="container-products-3">
-              <div className="card-product">
-                <div className="container-img">
-                  <img src="/img/img-1.jpg" alt="Imagen" />
-                </div>
-                <div className="content-card-product">
-                  <h3>Adidas Predator</h3>
-                  <p className="price">$46.000 <span></span></p>
-                </div>
-                <button className="add-to-cart">Añadir al carrito</button>
-              </div>
-
-              <div className="card-product">
-                <div className="container-img">
-                  <img src="/img/img-4.jpg" alt="Cafe incafe-ingles.jpg" />
-                </div>
-                <div className="content-card-product">
-                  <h3>Adidas Predator</h3>
-                  <p className="price">$46.000 <span></span></p>
-                </div>
-                <button className="add-to-cart">Añadir al carrito</button>
-              </div>
-
-              <div className="card-product">
-                <div className="container-img">
-                  <img src="/img/img-7.jpg" alt="Imagen" />
-                </div>
-                <div className="content-card-product">
-                  <h3>Pumas</h3>
-                  <p className="price">$35.000 <span></span></p>
-                </div>
-                <button className="add-to-cart">Añadir al carrito</button>
-              </div>
-
-              <div className="card-product">
-                <div className="container-img">
-                  <img src="/img/img-5.jpg" alt="Imagen" />
-                </div>
-                <div className="content-card-product">
-                  <h3>Puma</h3>
-                  <p className="price">$38.000</p>
-                </div>
-                <button className="add-to-cart">Añadir al carrito</button>
-              </div>
-            </div>
-          </section>
 
 
 

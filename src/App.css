@@ -134,6 +134,47 @@ html {
 	gap: 2rem;
 }
 
+
+#vaciar-carrito{
+	text-decoration: none;
+	color: white;
+	background-color: black;
+	font-size: 14px;
+	border:  3px solid black;
+}
+
+thead{
+	display: block;
+	padding: 3px;
+	padding-bottom: 3px;
+	font-size: 14px;
+	padding-bottom: 10px;
+}
+
+td{
+	width: 100%;
+	display: block;
+	font-size: 14px;
+}
+
+.flex.alig-items-start.gap-4{
+	display: revert;
+}
+
+.btn.btn-dark{
+	color: black;
+	background: white;
+	border-radius: 50%;
+	width: 18px;
+}
+
+.btn.btn-danger{
+	color: white;
+	background-color: red;
+	border-radius: 50%;
+	width: 9%;
+}
+
 /*MENU HOVER MEDIA 768PX*/
 
 @media (max-width: 768px) {
@@ -437,6 +478,13 @@ html {
 	background-color: #e65c00;
   }
 
+  .img-fluid{
+	height: 148px;
+  }
+
+  .text-end{
+	font-size: 15px;
+  }
 
 .card-product {
 	background-color: #fff;

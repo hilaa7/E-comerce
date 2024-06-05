@@ -1,8 +1,11 @@
-function Header() {
+import { useMemo } from 'react'
+
+function Header({cart, removeFromCart, increaseQuantity, decreaseQuantity, clearCart} ){
 
   //State derivado
-  const isEmpty = () => createImageBitmap.length === 0
-  const cartTotal = () => cartTotal.cart.reduce((total, iten) => total + (item.quantity), 0)
+  const isEmpty = useMemo ( () => createImageBitmap.length === 0, [cart])
+  const cartTotal = useMemo ( () => cart.reduce((total, item) => total + (item.quantity * item.price), 0), [cart] )
+
 
 return (
 
@@ -27,25 +30,79 @@ return (
                     <li className="submenu">
                             <img src="../public/img/carrito.png" id="img-carrito"/>
                             <div id="carrito">
-                                    
+                                    <>
                                     <table id="lista-carrito" class="u-full-width">
                                         <thead>
-                                            <tr>
+
+                                         
+                                          
+                                          
+                                          <tr>
                                                 <th>Imagen</th>
-                                                <th>Nombre</th>
+                                                <th>nombre</th>
                                                 <th>Precio</th>
                                                 <th>Cantidad</th>
-                                                <th></th>
+                                                
                                             </tr>
+
                                         </thead>
-                                        <tbody>
+                                              <tbody>
 
-                    
-
+                                     {console.info(cart)}
+                                          {console.log(cart.cart)},
+                                        {cart && cart.length > 0 && cart.map(zapa => (
+                                          
+                                          
+                                          <tr key={zapa.id}>
+                                          <td>
+                                          <img className="img-fluid" src={`../../../../public/img/${zapa.image}`} alt="imagen zapa" />
+                                            {console.log('data image;', zapa.image)}
+                                          
+                                          </td>
+                                          <td>{zapa.name}</td>
+                                          <td className="fw-bold">
+                                              ${zapa.price}
+                                          </td>
+                                          <td className="flex align-items-start gap-4">
+                                              <button
+                                                  type="button"
+                                                  className="btn btn-dark"
+                                                  onClick={() => decreaseQuantity(zapa.id)}
+                                              >
+                                                  -
+                                              </button>
+                                              {zapa.quantity}
+                                              <button
+                                                  type="button"
+                                                  className="btn btn-dark"
+                                                  onClick={() => increaseQuantity (zapa.id)}
+                                              >
+                                                  +
+                                              </button>
+                                          </td>
+                                          <td>
+                                              <button
+                                                  className="btn btn-danger"
+                                                  type="button"
+                                                  onClick={() =>  removeFromCart (zapa.id)}
+                                              >
+                                                  X
+                                              </button>
+                                          </td>
+                                      </tr>
+                                          
+                                        ))}
+                                          
                                         </tbody>
-                                    </table>
+                                 </table>
+                     
+                                 <p className="text-end">Total pagar: <span className="fw-bold">${cartTotal }</span></p>
+</>
 
-                                    <a href="#" id="vaciar-carrito" class="button u-full-width">Vaciar Carrito</a>
+
+                                    <a href="#" id="vaciar-carrito" class="button u-full-width"
+                                     onClick={clearCart}
+                                    >Vaciar Carrito</a>
                             </div>
                     </li>
                 </ul>

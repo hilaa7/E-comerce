@@ -7,6 +7,7 @@
   price: 60000,
 
  },
+ 
  {
     id:2,
     name:'Nike-r',
