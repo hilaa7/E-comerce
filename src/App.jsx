@@ -129,11 +129,11 @@ function App() {
 
 
 
-              <Productos title="titulo principal" cards={listProducts} addToCart={addToCart} />
+              <Productos title="Zapatillas" cards={listProducts} addToCart={addToCart} />
               
-              <Productos title="segundo titulo" cards={Soccer} addToCart={addToCart} />
+              <Productos title="Botines" cards={Soccer} addToCart={addToCart} />
 
-              <Productos title="tercer titulo" cards={Soon}a addToCart={addToCart} />
+              <Productos title="Proximo ingresos" cards={Soon}a addToCart={addToCart} />
              
              
               {data.map((item) => (

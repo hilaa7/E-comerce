@@ -7,6 +7,22 @@ function Header({cart, removeFromCart, increaseQuantity, decreaseQuantity, clear
   const cartTotal = useMemo ( () => cart.reduce((total, item) => total + (item.quantity * item.price), 0), [cart] )
 
 
+  const sendWhatsAppMessage = () => {
+    let message = "Mi carrito:\n";
+    cart.forEach(item => {
+        message += `\nNombre: ${item.name}\nPrecio: $${item.price}\nCantidad: ${item.quantity}\n`;
+    });
+    message += `\nTotal a pagar: $${cartTotal}\n`;
+
+    const encodedMessage = encodeURIComponent(message);
+    const phoneNumber='541157516730'
+    const whatsappURL = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
+    window.open(whatsappURL, '_blank');
+
+    console.log(whatsappURL);
+   
+};
+
 return (
 
     <>
@@ -28,7 +44,7 @@ return (
             <div className="two columns u-pull-right">
                 <ul>
                     <li className="submenu">
-                            <img src="../public/img/carrito.png" id="img-carrito"/>
+                            <img src="/img/carrito.png" id="img-carrito"/>
                             <div id="carrito">
                                     <>
                                     <table id="lista-carrito" class="u-full-width">
@@ -103,6 +119,10 @@ return (
                                     <a href="#" id="vaciar-carrito" class="button u-full-width"
                                      onClick={clearCart}
                                     >Vaciar Carrito</a>
+                                       <a href="#" id="enviar-whatsapp" className="button u-full-width" onClick={sendWhatsAppMessage}>Enviar por WhatsApp</a>
+
+                                    
+
                             </div>
                     </li>
                 </ul>

@@ -1,3 +1,8 @@
+import soonOne from '../../public/img/img-11.jpg'
+import soonTwo from '../../public/img/img-12.jpg'
+import soonThree from '../../public/img/img-13.jpg'
+import soonFour from '../../public/img/img.13.jpg'
+
 export const Soon =  [
 
 
@@ -6,7 +11,7 @@ export const Soon =  [
 
     id:12,
     name:'Nike' ,
-    image:'img-2.jpg',
+    image:soonOne,
     description:'Nike panda',
     price: 2000,
 
@@ -16,7 +21,7 @@ export const Soon =  [
 
     id:13,
     name:'Nike' ,
-    image:'img-3.jpg',
+    image:soonTwo ,
     description:'Nike panda',
     price: 30000,
 
@@ -26,7 +31,7 @@ export const Soon =  [
 
     id:14,
     name:'Nike' ,
-    image:'img-6.jpg',
+    image:soonThree,
     description:'Nike panda',
     price: 35000,
 
@@ -36,7 +41,7 @@ export const Soon =  [
 
     id:15,
     name:'Nike' ,
-    image:'img-4.jpg',
+    image:soonFour,
     description:'Nike panda',
     price: 58000,
 

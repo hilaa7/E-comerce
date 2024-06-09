@@ -15,7 +15,7 @@ return (
      <div className="card-product">
          
   <div className="container-img">
-                <img src={`../../../../public/img/${item.image}`} alt="ADIDAS COPA" />
+                <img src={item?.image}  alt={item.name} />
               </div>
 
           
