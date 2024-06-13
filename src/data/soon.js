@@ -8,7 +8,7 @@ export const Soon =  [
 
   {
 
-    id:12,
+    id:15,
     name:'Nike' ,
     image:soonOne,
     description:'Nike panda',
@@ -18,7 +18,7 @@ export const Soon =  [
 
   {
 
-    id:13,
+    id:16,
     name:'Nike' ,
     image:soonTwo ,
     description:'Nike panda',

@@ -71,7 +71,7 @@ return (
                                           
                                           <tr key={zapa.id}>
                                           <td>
-                                          <img className="img-fluid" src={`../../../../public/img/${zapa.image}`} alt="imagen zapa" />
+                                          <img className="img-fluid" src={`../../../../public/img/${zapa.image}`}  alt="imagen zapa" />
                                             {console.log('data image;', zapa.image)}
 
                                           

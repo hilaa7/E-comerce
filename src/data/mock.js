@@ -5,6 +5,7 @@ import imageFour from '../../public/img/img-4.jpg'
 import imageFive from '../../public/img/img-5.jpg'
 import imageSix from '../../public/img/img-6.jpg'
 import imageSeven from '../../public/img/img-7.jpg'
+import imageEigth from '../../public/img/img-12.jpg'
 
 
 
@@ -16,7 +17,7 @@ import imageSeven from '../../public/img/img-7.jpg'
   name:'Adidas campus Black' ,
   image:imageOne,
   description:'campus black',
-  price: 5500,
+  price: 55000,
 
  },
  
@@ -75,8 +76,15 @@ import imageSeven from '../../public/img/img-7.jpg'
    },
 
 
-
-
+   {
+      id:8,
+      name:'Adidas Forum',
+      image:imageEigth,
+      description:'bad bunny gray',
+      price: 55000,
+    
+     },
+  
 
 
 

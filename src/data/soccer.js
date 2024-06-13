@@ -12,7 +12,7 @@ import soccerSeven from '../../public/img/nike-8.jpg'
 export const Soccer = [
 
     {
-        id: 6,
+        id: 9,
         name: 'Nike legacy white',
         image: soccerOne,
         description: 'legacy white',
@@ -21,7 +21,7 @@ export const Soccer = [
     },
 
     {
-        id: 7,
+        id: 10,
         name: 'Nike legacy black ',
         image: soccerTwo,
         description: 'legacy black violet',
@@ -30,7 +30,7 @@ export const Soccer = [
     },
 
     {
-        id: 8,
+        id: 11,
         name: 'Nike legacy black  ',
         image: soccerThree,
         description: 'legacy black red',
@@ -39,7 +39,7 @@ export const Soccer = [
     },
 
     {
-        id: 9,
+        id: 12,
         name: 'Jordan 4 beige ',
         image: soccerFour,
         description: 'Jordan 4 beige',
@@ -48,7 +48,7 @@ export const Soccer = [
     },
 
     {
-        id: 10,
+        id: 13,
         name: ' Jordan 4 royalty',
         image: soccerFive,
         description: 'Jordan 4 royalty',
@@ -57,19 +57,19 @@ export const Soccer = [
     },
 
     {
-        id: 11,
+        id: 14,
         name: 'Air more Uptempo black ',
         image: soccerSix,
         description: 'Air more Uptempo black',
-        price: 75000,
+        price: 70000,
 
     },
     {
-        id: 11,
+        id: 15,
         name: 'Air more Uptempo white ',
         image: soccerSeven,
         description: 'Air more Uptempo white',
-        price: 75000,
+        price: 70000,
 
     },
 
