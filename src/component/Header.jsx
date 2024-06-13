@@ -73,6 +73,8 @@ return (
                                           <td>
                                           <img className="img-fluid" src={`../../../../public/img/${zapa.image}`} alt="imagen zapa" />
                                             {console.log('data image;', zapa.image)}
+
+                                          
                                           
                                           </td>
                                           <td>{zapa.name}</td>

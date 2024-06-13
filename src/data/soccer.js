@@ -1,10 +1,10 @@
-import soccerOne from '../../public/img/2.jpg'
-import soccerTwo from '../../public/img/3.jpg'
-import soccerThree from '../../public/img/4.jpg'
-import soccerFour from '../../public/img/5.jpg'
-import soccerFive from '../../public/img/6.jpg'
-import soccerSix from '../../public/img/7.jpg'
-
+import soccerOne from '../../public/img/nike-1.jpg'
+import soccerTwo from '../../public/img/nike-2.jpg'
+import soccerThree from '../../public/img/nike-3.jpg'
+import soccerFour from '../../public/img/nike-4.jpg'
+import soccerFive from '../../public/img/nike-5.jpg'
+import soccerSix from '../../public/img/nike-6.jpg'
+import soccerSeven from '../../public/img/nike-8.jpg'
 
 
 
@@ -13,55 +13,63 @@ export const Soccer = [
 
     {
         id: 6,
-        name: 'Nike',
+        name: 'Nike legacy white',
         image: soccerOne,
-        description: 'Nike phantom',
-        price: 60000,
+        description: 'legacy white',
+        price: 65000,
 
     },
 
     {
         id: 7,
-        name: 'adidas ',
+        name: 'Nike legacy black ',
         image: soccerTwo,
-        description: 'adidas predator',
-        price: 76000,
+        description: 'legacy black violet',
+        price: 65000,
 
     },
 
     {
         id: 8,
-        name: 'adidas ',
+        name: 'Nike legacy black  ',
         image: soccerThree,
-        description: 'adidas predator',
+        description: 'legacy black red',
         price: 73000,
 
     },
 
     {
         id: 9,
-        name: 'adidas ',
+        name: 'Jordan 4 beige ',
         image: soccerFour,
-        description: 'adidas predator',
-        price: 70000,
+        description: 'Jordan 4 beige',
+        price: 65000,
 
     },
 
     {
         id: 10,
-        name: 'adidas ',
+        name: ' Jordan 4 royalty',
         image: soccerFive,
-        description: 'adidas predator',
-        price: 71000,
+        description: 'Jordan 4 royalty',
+        price: 65000,
 
     },
 
     {
         id: 11,
-        name: 'adidas ',
+        name: 'Air more Uptempo black ',
         image: soccerSix,
-        description: 'adidas predator',
-        price: 69000,
+        description: 'Air more Uptempo black',
+        price: 75000,
+
+    },
+    {
+        id: 11,
+        name: 'Air more Uptempo white ',
+        image: soccerSeven,
+        description: 'Air more Uptempo white',
+        price: 75000,
 
     },
 

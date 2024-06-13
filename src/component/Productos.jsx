@@ -1,5 +1,6 @@
 function Productos ({zapa,  addToCart , title,cards=[]} ) {
 
+  
  
 const { name, image, descrption} = cards
 
@@ -21,7 +22,7 @@ return (
           
               <div className="content-card-product">
                 <h3>{item.name}</h3>
-            <p className="price">${item.price} <span>$67000</span></p>  
+            <p className="price">${item.price} <span></span></p>  
               </div>
                 <button type="buttom" className="add-to-cart"
                   onClick={ () =>    addToCart(item)}

@@ -76,9 +76,13 @@ html {
 
 /************* CARRITO **********/
 
-.submenu {
-    position: relative;
-}
+#enviar-whatsapp:hover {
+	text-align: center;
+	text-decoration: none;
+	background-color: green;
+	color: white;
+	font-size: 11px;
+  }
 
 .submenu #carrito{
     display: none;
@@ -87,8 +91,7 @@ html {
     display: block;
     position: absolute;
     right:0;
-
-    top:100%;
+  
     z-index: 1;
     background-color: white;
     padding: 20px;
@@ -348,15 +351,15 @@ td{
 
 .category-moca {
 	background-image: linear-gradient(#00000080, #00000080),
-		url('img/img-14.jpg');
+		url('img/img-9.jpg');
 	background-size: cover;
-	background-position: bottom;
+	background-position: center;
 	background-repeat: no-repeat;
 }
 
 .category-capuchino {
 	background-image: linear-gradient(#00000080, #00000080),
-		url('img/descarga.jpg');
+		url('img/img-1.jpg');
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -364,7 +367,7 @@ td{
 
 .category-expreso {
 	background-image: linear-gradient(#00000080, #00000080),
-		url('img/img-15.jpg');
+		url('img/nike-6.jpg');
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;

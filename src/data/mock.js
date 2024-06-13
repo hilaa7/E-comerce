@@ -13,64 +13,64 @@ import imageSeven from '../../public/img/img-7.jpg'
    
    {
   id:1,
-  name:'Nike' ,
+  name:'Adidas campus Black' ,
   image:imageOne,
-  description:'Nike panda',
-  price: 60000,
+  description:'campus black',
+  price: 5500,
 
  },
  
  {
     id:2,
-    name:'Nike-r',
+    name:'Adidas campus Beige',
     image:imageTwo,
-    description:'Nike phantom',
-    price: 57000,
+    description:'campus beige',
+    price: 55000,
   
    },
 
    {
     id:3,
-    name:'Nike-v',
+    name:'Adidas campus Brown',
     image:imageThree,
-    description:'Nike verde',
+    description:'campus brown',
     price: 55000,
   
    },
 
    {
     id:4,
-    name:'Nike-b',
+    name:'Adidas campus dark blue',
     image:imageFour,
-    description:'Nike black',
-    price: 50000,
+    description:'campus dark blue',
+    price: 55000,
   
    },
 
    {
     id:5,
-    name:'Nike-a',
+    name:'Adidas campus carbon black',
     image:imageFive,
-    description:'Nike ',
-    price: 52500,
+    description:'campus carbon black ',
+    price: 55000,
   
    },
 
    {
     id:6,
-    name:'adidas',
+    name:'Adidas campus pink',
     image:imageSix,
-    description:'Botines adidas',
-    price: 63000,
+    description:'campus pink',
+    price: 55000,
   
    },
 
    {
     id:7,
-    name:'Nike-phatom',
+    name:'Bad bunny gray',
     image:imageSeven,
-    description:'botines nike phatom',
-    price: 67000,
+    description:'bad bunny gray',
+    price: 55000,
   
    },
 
