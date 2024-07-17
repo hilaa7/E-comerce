@@ -1,100 +1,94 @@
-import { useState, useEffect } from 'react'
-import './App.css'
+import { useState, useEffect } from 'react';
+import './App.css';
 import Header from './component/Header';
 import Productos from './component/Productos';
 import { listProducts } from './data/mock';
-import {Soccer} from './data/soccer';
-import {Soon} from './data/soon';
-
+import { Soccer } from './data/soccer';
+import { Soon } from './data/soon';
+import Modal from './component/Modal';
 
 function App() {
-
   const initialCart = () => {
-    const localStorageCart = localStorage.getItem('cart')
-    return localStorageCart ? JSON.parse(localStorageCart) : []
-  }
+    const localStorageCart = localStorage.getItem('cart');
+    return localStorageCart ? JSON.parse(localStorageCart) : [];
+  };
 
-  const [data] = useState(listProducts)
+  const [data] = useState(listProducts);
+  const [cart, setCart] = useState(initialCart);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
-  const [cart, setCart] = useState(initialCart)
-  
-  
   useEffect(() => {
-   localStorage.setItem('cart', JSON.stringify(cart))
-  }, [cart])
+    localStorage.setItem('cart', JSON.stringify(cart));
+  }, [cart]);
 
-  function addToCart (newItem) {
-   
-    const itemExists = cart.findIndex((item) => item.id === newItem.id )
-    if(itemExists >= 0) { // existe en el carrito
-      if(cart[itemExists].quantity >= 10) return
-      const updateCart = [...cart]
-      updateCart[itemExists].quantity++
-      setCart(updateCart)
+  function addToCart(newItem) {
+    const itemExists = cart.findIndex((item) => item.id === newItem.id);
+    if (itemExists >= 0) {
+      if (cart[itemExists].quantity >= 10) return;
+      const updateCart = [...cart];
+      updateCart[itemExists].quantity++;
+      setCart(updateCart);
     } else {
-     newItem.quantity= 1
-      setCart([...cart, newItem])
+      newItem.quantity = 1;
+      setCart([...cart, newItem]);
     }
-
-    
-   
   }
 
-  function removeFromCart (id) {
-    
-    setCart(prevCart => prevCart.filter(zapa => zapa.id !== id))
-  
+  function removeFromCart(id) {
+    setCart((prevCart) => prevCart.filter((zapa) => zapa.id !== id));
   }
-  
-  function decreaseQuantity(id){
-    const updateCart = cart.map (item => {
-      if(item.id === id && item.quantity > 1){
+
+  function decreaseQuantity(id) {
+    const updateCart = cart.map((item) => {
+      if (item.id === id && item.quantity > 1) {
         return {
           ...item,
-          quantity: item.quantity -1
-        }
+          quantity: item.quantity - 1,
+        };
       }
-      return item
-    })
-    setCart(updateCart)
+      return item;
+    });
+    setCart(updateCart);
   }
 
   function increaseQuantity(id) {
-    const updateCart = cart.map ( item => {
-      if(item.id === id && item.quantity < 10) {
-        return{
+    const updateCart = cart.map((item) => {
+      if (item.id === id && item.quantity < 10) {
+        return {
           ...item,
-          quantity: item.quantity + 1
-        }
+          quantity: item.quantity + 1,
+        };
       }
-      return item
-    })
-    setCart(updateCart)
+      return item;
+    });
+    setCart(updateCart);
   }
 
   function clearCart() {
-    setCart([])
+    setCart([]);
   }
 
+  const handleCardClick = (product) => {
+    setSelectedProduct(product);
+    setIsModalOpen(true);
+  };
 
-  
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedProduct(null);
+  };
+
   return (
     <>
       <div>
-
         <Header
-        
           cart={cart}
           removeFromCart={removeFromCart}
           increaseQuantity={increaseQuantity}
           decreaseQuantity={decreaseQuantity}
           clearCart={clearCart}
         />
-
-
-
-
-
         <main className="main-content">
           <section className="container container-features">
             <div className="card-feature">
@@ -110,7 +104,7 @@ function App() {
                 <span>Contrareembolso</span>
                 <p>100% garantía de devolución de dinero</p>
               </div>
-            </div>
+            </div>  
           </section>
 
           <section className="container top-categories">
@@ -127,26 +121,9 @@ function App() {
             </div>
           </section>
 
-
-
-              <Productos title="ADIDAS" cards={listProducts} addToCart={addToCart} />
-              
-              <Productos title="NIKE" cards={Soccer} addToCart={addToCart} />
-
-              <Productos title="Proximo ingresos" cards={Soon}a addToCart={addToCart} />
-             
-             
-              {data.map((item) => (
-  <Productos
-    zapa={item.zapa}
-    soccer={item.soccer}
-    soon={item.soon}
-    key={item.id} 
-    setCart={setCart}
-    addToCart={ addToCart}
-   />
-))} 
-
+          <Productos title="ADIDAS" cards={listProducts} addToCart={addToCart} handleCardClick={handleCardClick} />
+          <Productos title="NIKE" cards={Soccer} addToCart={addToCart} handleCardClick={handleCardClick} />
+          <Productos title="Proximo ingresos" cards={Soon} addToCart={addToCart} handleCardClick={handleCardClick} />
 
           <section className="gallery">
             <img src="/img/nike-6.jpg" alt="Gallery Img1" className="gallery-img-1" />
@@ -155,11 +132,6 @@ function App() {
             <img src="/img/img-8.jpg" alt="Gallery Img4" className="gallery-img-4" />
             <img src="/img/nike-7.jpg" alt="Gallery Img5" className="gallery-img-5" />
           </section>
-
-
-
-
-
 
           <section className="container blogs">
             <h1 className="heading-1">Mas vendido</h1>
@@ -172,7 +144,6 @@ function App() {
                   <h3>Adidas campus brown</h3>
                   <span></span>
                   <p></p>
-                 
                 </div>
               </div>
               <div className="card-blog">
@@ -183,7 +154,6 @@ function App() {
                   <h3>bad bunny pink - white</h3>
                   <span></span>
                   <p></p>
-               
                 </div>
               </div>
               <div className="card-blog">
@@ -194,7 +164,6 @@ function App() {
                   <h3>Adidas black</h3>
                   <span></span>
                   <p></p>
-             
                 </div>
               </div>
             </div>
@@ -212,7 +181,6 @@ function App() {
                   <li>Email: bmsneakerss@gmail.com</li>
                 </ul>
                 <div className="social-icons">
-               
                   <span className="instagram">
                     <a href="https://www.instagram.com/bm_calzados92/" target="_blank">
                       <i className="fa-brands fa-instagram"></i>
@@ -220,7 +188,6 @@ function App() {
                   </span>
                 </div>
               </div>
-             
             </div>
             <div className="copyright">
               <p>BM SNEAKERS &copy; </p>
@@ -228,8 +195,12 @@ function App() {
           </div>
         </footer>
       </div>
+
+      {isModalOpen && selectedProduct && (
+        <Modal product={selectedProduct} onClose={handleCloseModal} />
+      )}
     </>
-  )
+  );
 }
 
-export default App
+export default App;
