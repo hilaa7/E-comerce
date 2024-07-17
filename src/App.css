@@ -427,7 +427,7 @@ td{
 
 .category-moca {
 	background-image: linear-gradient(#00000080, #00000080),
-		url('');
+		url('../public/img/img-1.jpg');
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -443,7 +443,7 @@ td{
 
 .category-expreso {
 	background-image: linear-gradient(#00000080, #00000080),
-		url('img/nike-6.jpg');
+		url('../public/img/nike-1.jpg');
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
